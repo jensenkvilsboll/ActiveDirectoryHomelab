@@ -86,9 +86,24 @@ The focus of this section will be creating users, organizational units, and secu
 -This policy will restrict USB storage devices demonstration data protection. To edit this policy, edit Workstation Security Policy> Computer Configuration> Policies> Administrative Templates> System> Removable Storage Access> All Removable Storage classes: Deny all access.  <br>  
 <img width="50%" height="50%" alt="31 gpupdate" src="https://github.com/user-attachments/assets/499af4b3-a134-43b2-892d-277ab4e60928" />  <br>
 -After configuring the GPOs, run gpupdate and gpresult /r, to verify changes.  <br>  
-**3. Troubleshooting and Verification**  
-
-
+**3. Ticket Resolution & Troubleshooting**  <br>
+**Ticket #001 – User forgot password and needs it reset:**  
+<img width="50%" height="50%" alt="32  reset password" src="https://github.com/user-attachments/assets/fa582b2c-c332-460a-b810-34e88ba4ce64" />  <br>
+-In Server Manager, go to Tools> Active Directory Users and Computers> Accounts> right click on the user> select Reset Password. Change the password, select "User must change password at next logon", and select OK.  <br>
+<img width="45%" height="45%" alt="33  user change password 1" src="https://github.com/user-attachments/assets/6390e1ee-e830-4b4d-8667-fe3b19462181" />
+<img width="45%" height="45%" alt="34  changed password" src="https://github.com/user-attachments/assets/f5f6b9f9-cff8-4dd8-9655-8f6d46ba55fa" />  <br>
+-After user inputs the password provided, they are prompted to change their password to fit password policy.  <br>  
+**Ticket #002 – User has inputted wrong password multiple times and are now locked out of account:**
+<img width="50%" height="50%" alt="35  locked out " src="https://github.com/user-attachments/assets/8311dec3-4233-4ed0-b93d-a5f1a9ef0119" />  <br>
+<img width="50%" height="50%" alt="36  unlock account" src="https://github.com/user-attachments/assets/1b7187e2-2eda-4539-a2c6-693581b51f12" />  <br>
+-In Server Manager, go to Tools> Active Directory Users and Computers> Accounts> right click on the user> select Properties. Check "Unlock Account" and apply.  <br>
+<img width="50%" height="50%" alt="37  account unlocked" src="https://github.com/user-attachments/assets/f25a9c7f-6006-486f-a0b5-1117959583c8" />  <br>
+-Confirm with user that they are not using caps lock and if they remember their password, so they are not locked out again.  <br>  
+**Ticket #003 – User has been terminated and account needs to be disabled:**  
+<img width="50%" height="50%" alt="38  disable account" src="https://github.com/user-attachments/assets/72102060-107b-4cb6-9019-49c2bd6e2515" />  <br>
+-In Server Manager, go to Tools> Active Directory Users and Computers> Accounts> right click on the user> select Properties. Check "Account is disabled" in Account options and apply.  <br>
+<img width="50%" height="50%" alt="39  account disabled" src="https://github.com/user-attachments/assets/96cacbef-9dff-4fdd-b5d0-1df07aac103c" />  <br>
+-Confirm account is disabled.  <br>  
 
 
 
