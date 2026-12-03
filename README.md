@@ -5,8 +5,10 @@ This project involved building and configuring a virtualized Windows domain envi
 **Technologies Used**  
 - Windows Server 2022
 - Windows 11
-- Active Directory Domain Services
-- Oracle Virtualbox
+- Active Directory Domain Services (AD DS)
+- Oracle VM Virtualbox
+- Domain Name System (DNS)
+- Dynamic Host Configuration Protocol (DHCP)
   
 **Lab Environment**
 | System | Role |
