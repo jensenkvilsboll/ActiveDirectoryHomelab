@@ -104,6 +104,25 @@ The focus of this section will be creating users, organizational units, and secu
 -In Server Manager, go to Tools> Active Directory Users and Computers> Accounts> right click on the user> select Properties. Check "Account is disabled" in Account options and apply.  <br>
 <img width="50%" height="50%" alt="39  account disabled" src="https://github.com/user-attachments/assets/96cacbef-9dff-4fdd-b5d0-1df07aac103c" />  <br>
 -Confirm account is disabled.  <br>  
+**Ticket #004 – Request Access to Accounting Shared Drive**  
+<img width="45%" height="45%" alt="1 make folders" src="https://github.com/user-attachments/assets/d80f79cd-4e21-46bf-8e01-446637bdeacd" />
+<img width="45%" height="45%" alt="2  share folder" src="https://github.com/user-attachments/assets/69bb00b3-623a-4b18-bd93-ac5abf987bca" />  <br>
+-First, create folders for each deparment needed. Then, on the selected folder, select Properties> Sharing> Advanced Sharing> and select "Share this folder".  <br>
+<img width="45%" height="45%" alt="3  share perms" src="https://github.com/user-attachments/assets/535c9d1d-359a-479d-8719-7abdf336b63f" />
+<img width="45%" height="45%" alt="4  ntfs perms" src="https://github.com/user-attachments/assets/8a8f645e-93b6-4c6a-9929-1565b30c8dc7" />  <br>
+-To configure Share Permissions, select Permissions in Advanced Sharing, remove the Everyone group, add the specific security group needed, and allow them Change and Read permissions. To configure NTFS Permissions, on the selected folder, select Properties> Security> Edit> add the specific security group needed, and allow them Modify, Read & execute, List folder contents, Read, and Write. This will provide users access with what they need without giving them administrative control.  <br>
+<img width="50%" height="50%" alt="5  add to group" src="https://github.com/user-attachments/assets/b965806b-7221-4af8-875b-0a2f0e22c59e" />  <br>
+-To add the user to a security group, in Server Manager, go to Tools> Active Directory Users and Computers> Accounts> right click on the user> Add to a group...> and add the security group.  <br>
+<img width="45%" height="45%" alt="6  create gpo" src="https://github.com/user-attachments/assets/90cef582-f567-42f0-b13e-d6b7df12ebc7" />
+<img width="45%" height="45%" alt="9  link gpo" src="https://github.com/user-attachments/assets/26c3b9f7-1f76-444b-92cc-3a9c4c3d33c5" />  <br>
+-To connect users to a shared drive, a GPO can be created to do it automatically. In server manager, go to Tools> Group Policy Management. Then, under the domain, right click Group Policy Objects, select New, and name the new GPO. Then, the GPO will be linked to the OU containing the users. To do this, right click Accounts> Link an existing GPO...> and select the newly created GPO.  <br>
+<img width="45%" height="45%" alt="7  edit gpo" src="https://github.com/user-attachments/assets/d70772db-2407-42ee-9e3a-4a8bb9f79fe9" />
+<img width="45%" height="45%" alt="8 item targeting" src="https://github.com/user-attachments/assets/f516f235-ed63-4c3a-9ad7-fba05b4228d1" />  <br>
+-To edit this policy, edit Map Network Drives> User Configuration> Preferences> Window Settings> right click Drive Maps> New> Mapped Drive. In General, assign the location, label, drive letter, and select reconnect. In Common, select Item-level targeting and add the specific group. Without Item-level targeting, this will give anyone who has this GPO the mapped drive. By doing this, users will get their corresponding folder to their security group.  <br>
+<img width="45%" height="45%" alt="10  gpupdate" src="https://github.com/user-attachments/assets/3d12a55a-3a05-40ad-94e2-cac96f57df84" />
+<img width="45%" height="45%" alt="11  confirm" src="https://github.com/user-attachments/assets/413fb782-4d62-40aa-8e08-81c0ff674d1b" />  <br>
+-After this is done, run gpupdate in the command prompt on the workstation and confirm they have access to their mapped drive.
+
 
 
 
